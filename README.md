@@ -1,46 +1,55 @@
-# Getting Started with Create React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# TP React — Liste de bières
 
-## Available Scripts
+Ce dépôt contient l'implémentation du TP React (TypeScript) réalisé pour ce tp. Le but de celui-ci est de comprendre la notion de composants, l'utilisation de TypeScript, et le routage avec `react-router-dom`.
 
-In the project directory, you can run:
+**Auteurs**
 
-### `npm start`
+- Jaffré Paul
+- Vascu Andrei
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+**Résumé**
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+L'application permet de gérer une liste de bières : affichage, ajout, et suppression des bières. Une page `À propos` présente les auteurs. L'interface utilise des composants React en TypeScript et un routeur simple.
 
-### `npm test`
+**Fichiers importants**
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- `src/components/Beer.tsx` — composant affichant une bière et son bouton de suppression.
+- `src/components/BeerList.tsx` — gestion de l'état local (tableau d'objets `{id,name}`), ajout et suppression.
+- `src/components/About.tsx` — page À propos avec les noms des auteurs.
+- `src/App.tsx` — bannière, navigation et routes (`/` et `/about`).
+- `src/App.css` — styles principaux (bannière, liste, boutons, carte À propos).
 
-### `npm run build`
+**Comment lancer**
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Ouvrir un terminal dans le dossier `tpreact` et exécuter :
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Set-Location 'C:\Users\paulj\OneDrive\Bureau\FACINFO\M1\WE\tpreact'
+npm install
+npm start
 
-### `npm run eject`
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+Puis ouvrir `http://localhost:3000` dans un navigateur.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+**Ce que nous avons fait**
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+- Création de composants en TypeScript (fonctionnels).
+- Utilisation d'un état local (`useState`) pour stocker la liste de bières.
+- Passage de propriétés entre composants (`BeerList` → `Beer`).
+- Utilisation d'identifiants stables (`id`) pour chaque bière afin d'éviter les problèmes liés à `key` et à la suppression.
+- Ajout d'un routeur simple (`react-router-dom`) et d'une page `À propos`.
+- Amélioration de l'interface : bannière, styles pour la liste et la page À propos.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+**Décisions techniques / remarques**
 
-## Learn More
+- Pour la suppression, nous utilisons `id` stable (pas l'index) et `setBeers(prev => prev.filter(b => b.id !== id))` car lorsque nous utilisions l'index cela supprimait le dernier élément de la liste alors que le bouton retirer n'y était pas associé.
+- L'id est généré simplement par `Date.now() + random`.
+- `react-router-dom` est utilisé pour router les pages; `NavLink` permet de styliser l'onglet actif.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+**Améliorations possibles**
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- Persistance (localStorage ou backend) pour conserver la liste après rechargement.
+- Tests unitaires pour `BeerList` (ajout/suppression).
+
+*** Fin du README ***
